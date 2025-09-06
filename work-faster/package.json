@@ -5,6 +5,10 @@
   "main": "./out/main/index.js",
   "author": "Elzette Fourie",
   "homepage": ".",
+  "build": {
+    "icon": "resources/icon.png",
+    "appId": "com.electron.work-faster"
+  },
   "scripts": {
     "format": "prettier --write .",
     "lint": "eslint --cache .",

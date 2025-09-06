@@ -126,16 +126,13 @@ function App(): React.JSX.Element {
   }
 
   const handleCloseClick = () => {
-    if (window.electronAPI && typeof window.electronAPI.closeApp === 'function') {
+    if (window.electronAPI?.closeApp) {
       window.electronAPI.closeApp();
-    } else {
+    } else{
       console.warn("Electron API is not available");
-      // Provide a fallback for development in browser
-    if (process.env.NODE_ENV === 'development') {
-      alert("Close button clicked - would close app in Electron");
     }
   }
-}
+
 
   const containerClass = `home-container ${isRunning ? "background-green" : ""}`;
 

@@ -21,6 +21,7 @@ function createMainWindow() {
     },
   });
 
+  
   const startURL = url.format({
     pathname: path.join(__dirname, '../renderer/index.html'),
     protocol: 'file:',
@@ -32,13 +33,14 @@ function createMainWindow() {
   mainWindow.setAlwaysOnTop(true, "screen-saver");
 
   // listen for 'close-app' event
-    ipcMain.on('close-app', () => {
-        app.quit();
-    })
+  ipcMain.on('close-app', () =>{
+      app.quit();
+  })
 
 }
 
 app.whenReady().then(createMainWindow);
+
 
 
 // Quit when all windows are closed, except on macOS. There, it's common
