@@ -3,7 +3,7 @@ import { join } from 'path'
 import path from 'path'
 import url from 'url'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import icon from '../../resources/icon.png?asset'
+import icon from '../../resources/icon.ico?asset'
 
 
 function createMainWindow() {
@@ -14,6 +14,7 @@ function createMainWindow() {
     height: 400,
     frame: false,
     autoHideMenuBar: true,
+    icon: path.join(__dirname, '../../resources/icon.ico'),
     webPreferences: {
       preload: path.join(__dirname, './preload/index.js'),
       nodeIntegration: false,
