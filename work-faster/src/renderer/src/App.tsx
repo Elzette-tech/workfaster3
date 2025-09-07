@@ -3,6 +3,7 @@ import React, {useState, useEffect} from 'react';
 //import Logo from './assets/logo.svg'
 import './assets/App.css';
 
+
 import playImg from "./assets/play.png";
 import resetImg from "./assets/reset.png";
 import workBtnClicked from "./assets/work-clicked.png";
@@ -14,7 +15,6 @@ import workGif from "./assets/work.gif";
 import breakGif from "./assets/break.gif";
 import meowSound from "./assets/meow.mp3";
 import closeBtn from "./assets/close.png";
-import backgroundBlue from "./assets/background-blue.png";
 
 function App(): React.JSX.Element {
   //const ipcHandle = (): void => window.electron.ipcRenderer.send('ping')
@@ -126,6 +126,7 @@ function App(): React.JSX.Element {
   }
 
   const handleCloseClick = () => {
+    console.log("Close button clicked");
     if (window.electronAPI?.closeApp) {
       window.electronAPI.closeApp();
     } else{
@@ -134,42 +135,38 @@ function App(): React.JSX.Element {
   }
 
 
-  const containerClass = `home-container ${isRunning ? "background-green" : ""}`;
+  const containerClass = `home-container ${isRunning ? "background-blue" : ""}`;
 
-  return (
-    <>
-      <div className="home-container" style={{ backgroundImage: `url(${backgroundBlue})` }}>
-        <div className={containerClass} style={{position: 'relative'}}>
-        <div className="draggable-area" style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-end'}}>
-          <button className="close-button no-drag" onClick={handleCloseClick}>
-            <img src={closeBtn} alt = "Close" />
+  return ( 
+    <div className={containerClass} style={{position: 'relative'}}>
+      <div className="draggable-area" style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-end'}}>
+        <button className="close-button no-drag" onClick={handleCloseClick}>
+          <img src={closeBtn} alt = "Close" />
+        </button>
+      </div>
+
+      <div className="home-content">
+        <div className="home-controls">
+          <button className="image-button" onClick={ () => switchMode(false) }>
+            <img src={workButtonImage} alt="Work" />
+          </button>
+          <button className="image-button" onClick={ () => switchMode(true) }>
+            <img src={breakButtonImage} alt="Break" />
           </button>
         </div>
 
-        <div className="home-content">
-          <div className="home-controls">
-            <button className="image-button" onClick={ () => switchMode(false) }>
-              <img src={workButtonImage} alt="Work" />
-            </button>
-            <button className="image-button" onClick={ () => switchMode(true) }>
-              <img src={breakButtonImage} alt="Break" />
-            </button>
-          </div>
+        <p className={`encouragement-text ${!isRunning ? "hidden" : ""}`}>
+          {encouragement}
+        </p>
 
-          <p className={`encouragement-text ${!isRunning ? "hidden" : ""}`}>
-            {encouragement}
-          </p>
-
-          <h1 className="home-timer">{formatTime(timeLeft)}</h1>
-          <img src={gifImage} alt="Timer Status" className="gif-image" />
-          <button className="home-button" onClick={handleClick}>
-            <img src={image} alt="Button Icon"/>
-          </button>
-
-        </div>
+        <h1 className="home-timer">{formatTime(timeLeft)}</h1>
+        <img src={gifImage} alt="Timer Status" className="gif-image" />
+        <button className="home-button" onClick={handleClick}>
+          <img src={image} alt="Button Icon"/>
+        </button>
       </div>
     </div>
-    </>
+    
   )
 }
 

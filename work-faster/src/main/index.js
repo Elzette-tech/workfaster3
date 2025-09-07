@@ -1,4 +1,4 @@
-import { app, shell, BrowserWindow, ipcMain } from 'electron'
+import { app, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import path from 'path'
 import url from 'url'
@@ -15,9 +15,10 @@ function createMainWindow() {
     frame: false,
     autoHideMenuBar: true,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
+      preload: path.join(__dirname, './preload/index.js'),
       nodeIntegration: false,
       contextIsolation: true,
+      sandbox: false,
     },
   });
 
@@ -33,13 +34,14 @@ function createMainWindow() {
   mainWindow.setAlwaysOnTop(true, "screen-saver");
 
   // listen for 'close-app' event
-  ipcMain.on('close-app', () =>{
-      app.quit();
-  })
-
+  ipcMain.on('close-app', () => {
+    console.log("main: received close-app event");
+    app.quit(); // This will close the entire app
+  });
 }
 
 app.whenReady().then(createMainWindow);
+console.log("Preload path:", path.join(__dirname, 'preload.js'));
 
 
 
