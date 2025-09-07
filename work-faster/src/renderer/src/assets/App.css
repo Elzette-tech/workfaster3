@@ -122,5 +122,5 @@ body {
 .no-drag {
   -webkit-app-region: no-drag;
   margin: 4px 8px 0 0;
-  z-index:11;
+  z-index:1000;
 }
