@@ -1,9 +1,9 @@
-import { app, BrowserWindow, ipcMain } from 'electron'
+import { app, BrowserWindow, ipcMain, Tray, nativeImage} from 'electron'
 import { join } from 'path'
 import path from 'path'
 import url from 'url'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import icon from '../../resources/icon.ico?asset'
+import appIcon from '../../build/icon.ico?asset'
 
 
 function createMainWindow() {
@@ -14,16 +14,27 @@ function createMainWindow() {
     height: 400,
     frame: false,
     autoHideMenuBar: true,
-    icon: path.join(__dirname, '../../resources/icon.ico'),
+    icon: appIcon,
     webPreferences: {
       preload: path.join(__dirname, '../preload/index.js'),
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: false,
     },
+    
+    
   });
 
-  
+  //const trayIcon = nativeImage.createFromPath(path.join(__dirname, '../build/icon.ico'));
+  //const tray = new Tray(trayIcon);
+  //tray.setToolTip('Work Faster');
+
+  //tray.on('click', () => {
+    //mainWindow.show();
+  //});
+
+  mainWindow.setIcon(appIcon);
+
   const startURL = url.format({
     pathname: path.join(__dirname, '../renderer/index.html'),
     protocol: 'file:',
@@ -36,13 +47,12 @@ function createMainWindow() {
 
   // listen for 'close-app' event
   ipcMain.on('close-app', () => {
-    console.log("main: received close-app event");
     app.quit(); // This will close the entire app
   });
 }
 
 app.whenReady().then(createMainWindow);
-console.log("Preload path:", path.join(__dirname, 'preload.js'));
+
 
 
 

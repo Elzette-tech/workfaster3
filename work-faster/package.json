@@ -5,9 +5,17 @@
   "main": "./out/main/index.js",
   "author": "Elzette Fourie",
   "homepage": ".",
+  "files": [
+    "build/icon.ico",
+    "resources/"
+  ],
   "build": {
-    "icon": "resources/icon.png",
-    "appId": "com.electron.work-faster"
+    "icon": "build/icon.ico",
+    "appId": "com.electron.work-faster",
+    "win": {
+      "sign": false,
+      "icon": "build/icon.ico"
+    }
   },
   "scripts": {
     "format": "prettier --write .",
